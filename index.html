@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Pendaftaran Mahasiswa</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #4e73df, #1cc88a);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .container {
+        background: white;
+        padding: 25px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #4e73df;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #2e59d9;
+      }
+
+      #pesan {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Pendaftaran Mahasiswa</h2>
+
+      <form onsubmit="return validasiForm()">
+        <label>Nama</label>
+        <input type="text" id="nama" />
+
+        <label>Email</label>
+        <input type="email" id="email" />
+
+        <label>Password</label>
+        <input type="password" id="password" />
+
+        <button type="submit">Daftar</button>
+      </form>
+
+      <p id="pesan"></p>
+    </div>
+
+    <script>
+      function validasiForm() {
+        var nama = document.getElementById("nama").value;
+        var email = document.getElementById("email").value;
+        var password = document.getElementById("password").value;
+        var pesan = document.getElementById("pesan");
+
+        if (nama === "" || email === "" || password === "") {
+          pesan.innerHTML = "Semua field harus diisi!";
+          pesan.style.color = "red";
+          return false;
+        } else {
+          pesan.innerHTML = "Pendaftaran berhasil!";
+          pesan.style.color = "green";
+          return false;
+        }
+      }
+    </script>
+  </body>
+</html>
